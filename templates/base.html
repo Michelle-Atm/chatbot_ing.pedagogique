@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Conseiller UE UTBM{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'pages/site.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="{% url 'pages:home' %}">Conseiller UE UTBM</a>
+    </div>
+  </header>
+  <main class="container" id="contenu" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
