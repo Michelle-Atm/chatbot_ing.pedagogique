@@ -29,10 +29,3 @@ SQLite sert au développement local. Chaque membre a sa propre base, créée par
 | `templates/` | Mise en page partagée par les applications. |
 
 Les futures fonctionnalités, comme le catalogue ou les scénarios, auront leur propre application Django lorsqu’elles seront développées.
-
-## Travailler à deux
-
-1. Si le dépôt distant est vide, désigner une personne pour publier le premier commit sur `main`.
-2. Une fois `main` partagée, la mettre à jour avant chaque tâche. Créer une branche par fonctionnalité, par exemple `feat/catalogue` ou `feat/comptes`.
-3. Ouvrir une pull request courte vers `main`. L’autre personne peut relire les changements avant la fusion.
-4. Si vous modifiez le même modèle, coordonnez la migration. Les migrations vont dans Git avec le modèle qui change. Les environnements virtuels, les bases locales et les secrets restent sur vos machines.
