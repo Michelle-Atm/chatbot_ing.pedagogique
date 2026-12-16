@@ -1,0 +1,28 @@
+{% extends "accounts/panel.html" %}
+
+{% block title %}Modifier mon profil | Conseiller UE UTBM{% endblock %}
+{% block shell_variant %}account-shell--wide{% endblock %}
+{% block heading %}Modifier mon profil{% endblock %}
+{% block lead %}<p>Renseignez les informations de parcours que vous souhaitez utiliser pour préparer vos choix d’UE.</p>{% endblock %}
+
+{% block panel_content %}
+  <form class="account-form profile-form" method="post">
+    {% csrf_token %}
+    <fieldset>
+      <legend>Identité</legend>
+      <div class="profile-form__fields">
+        {% include "accounts/includes/fields.html" with form=identity_form %}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Parcours étudiant</legend>
+      <div class="profile-form__fields">
+        {% include "accounts/includes/fields.html" %}
+      </div>
+    </fieldset>
+    <div class="account-actions">
+      <button class="button button--primary" type="submit">Enregistrer mon profil</button>
+      <a class="button button--secondary" href="{% url 'accounts:profile' %}">Annuler</a>
+    </div>
+  </form>
+{% endblock %}

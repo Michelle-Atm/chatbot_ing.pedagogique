@@ -1,0 +1,13 @@
+{% extends "accounts/panel.html" %}
+
+{% block title %}Vérification de l’adresse | Conseiller UE UTBM{% endblock %}
+{% block heading %}Consultez votre messagerie{% endblock %}
+{% block lead %}<p>Si l’adresse peut être activée, vous recevrez un e-mail. Ouvrez le lien pour confirmer votre adresse et choisir votre mot de passe.</p>{% endblock %}
+
+{% block panel_content %}
+  <p class="account-card__hint">Si le message tarde à arriver, vérifiez vos courriers indésirables.</p>
+  <div class="account-actions">
+    <a class="button button--primary" href="{% url 'accounts:login' %}">Aller à la connexion</a>
+    <a class="button button--secondary" href="{% url 'accounts:activation_resend' %}">Renvoyer le lien</a>
+  </div>
+{% endblock %}

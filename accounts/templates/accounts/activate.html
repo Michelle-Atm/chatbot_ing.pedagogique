@@ -1,0 +1,11 @@
+{% extends "accounts/panel.html" %}
+
+{% block title %}Activer mon compte | Conseiller UE UTBM{% endblock %}
+{% block heading %}Activer mon compte{% endblock %}
+{% block lead %}
+  <p>Choisissez le mot de passe de votre compte Conseiller UE{% if activation_email %} pour <strong>{{ activation_email }}</strong>{% endif %}.</p>
+{% endblock %}
+
+{% block panel_content %}
+  {% include "accounts/includes/form.html" with button_label="Activer mon compte" %}
+{% endblock %}

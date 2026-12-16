@@ -1,0 +1,12 @@
+{% extends "accounts/panel.html" %}
+
+{% block title %}Lien d’activation indisponible | Conseiller UE UTBM{% endblock %}
+{% block heading %}Lien d’activation indisponible{% endblock %}
+{% block lead %}<p>Si votre compte attend encore d’être activé, demandez un nouveau lien. Si votre compte est déjà actif, vous pouvez vous connecter.</p>{% endblock %}
+
+{% block panel_content %}
+  <div class="account-actions">
+    <a class="button button--primary" href="{% url 'accounts:activation_resend' %}">Demander un nouveau lien</a>
+    <a class="button button--secondary" href="{% url 'accounts:login' %}">Se connecter</a>
+  </div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Mon espace | Conseiller UE UTBM{% endblock %}
+
+{% block body_class %}account-page{% endblock %}
+
+{% block content %}
+  <section class="profile-page" aria-labelledby="account-heading">
+    <header class="profile-page__header">
+      <div>
+        <h1 id="account-heading">Mon espace</h1>
+        <p>Consultez vos informations et gérez votre compte.</p>
+      </div>
+      <a class="button button--primary" href="{% url 'accounts:profile_edit' %}">Modifier mon profil</a>
+    </header>
+
+    <div class="profile-grid">
+      <section class="profile-card" aria-labelledby="identity-heading">
+        <h2 id="identity-heading">Compte</h2>
+        <dl class="profile-details">
+          <div><dt>Adresse e-mail</dt><dd>{{ user.email|default:"Non renseignée" }}</dd></div>
+          <div><dt>Prénom</dt><dd>{{ user.first_name|default:"Non renseigné" }}</dd></div>
+          <div><dt>Nom</dt><dd>{{ user.last_name|default:"Non renseigné" }}</dd></div>
+        </dl>
+        <div class="profile-card__actions">
+          <a href="{% url 'accounts:password_change' %}">Modifier mon mot de passe</a>
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}">Ouvrir l’administration</a>{% endif %}
+        </div>
+      </section>
+
+      <section class="profile-card" aria-labelledby="academic-heading">
+        <h2 id="academic-heading">Parcours étudiant</h2>
+        <dl class="profile-details profile-details--academic">
+          <div><dt>Filière</dt><dd>{{ student_profile.filiere|default:"Non renseignée" }}</dd></div>
+          <div><dt>Diplôme d’origine</dt><dd>{{ student_profile.diplome_origine|default:"Non renseigné" }}</dd></div>
+          <div><dt>Semestre</dt><dd>{{ student_profile.semestre|default:"Non renseigné" }}</dd></div>
+          <div><dt>Acquis</dt><dd>{{ student_profile.acquis|default:"Non renseignés"|linebreaksbr }}</dd></div>
+          <div><dt>Compétences</dt><dd>{{ student_profile.competences|default:"Non renseignées"|linebreaksbr }}</dd></div>
+          <div><dt>Centres d’intérêt</dt><dd>{{ student_profile.interets|default:"Non renseignés"|linebreaksbr }}</dd></div>
+          <div><dt>Projet métier</dt><dd>{{ student_profile.projet_metier|default:"Non renseigné"|linebreaksbr }}</dd></div>
+          <div><dt>Préférences</dt><dd>{{ student_profile.preferences|default:"Non renseignées"|linebreaksbr }}</dd></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+{% endblock %}

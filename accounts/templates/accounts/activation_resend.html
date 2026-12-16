@@ -1,0 +1,10 @@
+{% extends "accounts/panel.html" %}
+
+{% block title %}Renvoyer le lien d’activation | Conseiller UE UTBM{% endblock %}
+{% block heading %}Renvoyer le lien d’activation{% endblock %}
+{% block lead %}<p>Indiquez l’adresse UTBM utilisée pour créer votre compte.</p>{% endblock %}
+
+{% block panel_content %}
+  {% include "accounts/includes/form.html" with button_label="Recevoir un nouveau lien" %}
+  <p class="account-card__footer"><a href="{% url 'accounts:login' %}">Retour à la connexion</a></p>
+{% endblock %}

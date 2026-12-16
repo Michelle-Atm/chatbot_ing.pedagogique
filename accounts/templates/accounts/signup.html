@@ -1,0 +1,12 @@
+{% extends "accounts/panel.html" %}
+
+{% block title %}Créer un compte | Conseiller UE UTBM{% endblock %}
+{% block shell_variant %}account-shell--entry{% endblock %}
+{% block aside %}{% include "accounts/includes/entry_aside.html" %}{% endblock %}
+{% block heading %}Créer un compte{% endblock %}
+{% block lead %}<p>Indiquez votre adresse UTBM. Vous choisirez votre mot de passe après avoir ouvert le lien d’activation reçu par e-mail.</p>{% endblock %}
+
+{% block panel_content %}
+  {% include "accounts/includes/form.html" with button_label="Recevoir le lien d’activation" %}
+  <p class="account-card__footer">Déjà un compte&nbsp;? <a href="{% url 'accounts:login' %}">Se connecter</a></p>
+{% endblock %}

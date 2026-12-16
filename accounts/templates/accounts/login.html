@@ -1,0 +1,16 @@
+{% extends "accounts/panel.html" %}
+
+{% block title %}Connexion | Conseiller UE UTBM{% endblock %}
+{% block shell_variant %}account-shell--entry{% endblock %}
+{% block aside %}{% include "accounts/includes/entry_aside.html" %}{% endblock %}
+{% block heading %}Connexion{% endblock %}
+{% block lead %}<p>Identifiez-vous avec votre adresse UTBM et le mot de passe créé pour ce projet.</p>{% endblock %}
+
+{% block panel_content %}
+  {% include "accounts/includes/form.html" with button_label="Se connecter" %}
+  <div class="account-card__links">
+    <a href="{% url 'accounts:password_reset' %}">Mot de passe oublié&nbsp;?</a>
+    <a href="{% url 'accounts:activation_resend' %}">Renvoyer le lien d’activation</a>
+  </div>
+  <p class="account-card__footer">Première visite&nbsp;? <a href="{% url 'accounts:signup' %}">Créer un compte</a></p>
+{% endblock %}

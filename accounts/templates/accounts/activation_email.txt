@@ -1,0 +1,8 @@
+Bonjour,
+
+Ton adresse a été utilisée pour créer un compte Conseiller UE UTBM, le projet tutoré d’orientation pédagogique.
+
+Ouvre ce lien pour choisir ton mot de passe et activer ton compte :
+{{ activation_url }}
+
+Le lien est valable 24 heures. Si tu n’es pas à l’origine de la demande, tu peux ignorer ce message.

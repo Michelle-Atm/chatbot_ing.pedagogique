@@ -6,15 +6,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Conseiller UE UTBM{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'pages/site.css' %}">
+  <link rel="stylesheet" href="{% static 'accounts/site.css' %}">
+  {% block head %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
-    <div class="container">
-      <a class="brand" href="{% url 'pages:home' %}">Conseiller UE UTBM</a>
+    <div class="container site-header__inner">
+      <a class="brand site-brand" href="{% url 'pages:home' %}">
+        {% include "accounts/includes/logo.html" %}
+        <span>Conseiller UE</span>
+      </a>
+      <nav class="site-nav" aria-label="Compte">
+        {% if user.is_authenticated %}
+          <a class="site-nav__account" href="{% url 'accounts:profile' %}"{% if request.resolver_match.view_name == "accounts:profile" %} aria-current="page"{% endif %}>Mon espace</a>
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="site-nav__logout">Se déconnecter</button>
+          </form>
+        {% else %}
+          <a class="site-nav__account" href="{% url 'accounts:login' %}"{% if request.resolver_match.view_name == "accounts:login" %} aria-current="page"{% endif %}>Connexion</a>
+          <a class="button button--primary site-nav__signup" href="{% url 'accounts:signup' %}"{% if request.resolver_match.view_name == "accounts:signup" %} aria-current="page"{% endif %}>Créer un compte</a>
+        {% endif %}
+      </nav>
     </div>
   </header>
   <main class="container" id="contenu" tabindex="-1">
+    {% if messages %}
+      <div class="site-messages" aria-label="Notifications">
+        {% for message in messages %}
+          <p class="notice notice--{{ message.level_tag }}" role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
 </body>

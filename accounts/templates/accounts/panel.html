@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block head %}
+  {{ block.super }}
+  <script src="{% static 'accounts/password-toggle.js' %}" defer></script>
+{% endblock %}
+
+{% block body_class %}account-page{% endblock %}
+
+{% block content %}
+  <div class="account-shell {% block shell_variant %}account-shell--compact{% endblock %}">
+    {% block aside %}{% endblock %}
+    <section class="account-card" aria-labelledby="account-heading">
+      <header class="account-card__header">
+        <h1 id="account-heading">{% block heading %}{% endblock %}</h1>
+        {% block lead %}{% endblock %}
+      </header>
+      {% block panel_content %}{% endblock %}
+    </section>
+  </div>
+{% endblock %}
