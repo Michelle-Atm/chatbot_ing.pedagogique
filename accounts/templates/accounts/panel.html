@@ -10,7 +10,6 @@
 
 {% block content %}
   <div class="account-shell {% block shell_variant %}account-shell--compact{% endblock %}">
-    {% block aside %}{% endblock %}
     <section class="account-card" aria-labelledby="account-heading">
       <header class="account-card__header">
         <h1 id="account-heading">{% block heading %}{% endblock %}</h1>
@@ -18,5 +17,6 @@
       </header>
       {% block panel_content %}{% endblock %}
     </section>
+    {% block aside %}{% endblock %}
   </div>
 {% endblock %}

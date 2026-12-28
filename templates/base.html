@@ -4,9 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Conseiller UE UTBM{% endblock %}</title>
+  <meta name="theme-color" content="#F6F8FB">
+  <title>{% block title %}Guide pédagogique UTBM{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'pages/site.css' %}">
   <link rel="stylesheet" href="{% static 'accounts/site.css' %}">
+  <link rel="stylesheet" href="{% static 'accounts/auth.css' %}">
+  <link rel="stylesheet" href="{% static 'accounts/profile.css' %}">
   {% block head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
@@ -14,21 +17,20 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand site-brand" href="{% url 'pages:home' %}">
-        {% include "accounts/includes/logo.html" %}
-        <span>Conseiller UE</span>
+        <span class="site-brand__mark">{% include "accounts/includes/logo.html" %}</span>
+        <span class="site-brand__name">Guide pédagogique<small>Université de technologie</small></span>
       </a>
-      <nav class="site-nav" aria-label="Compte">
-        {% if user.is_authenticated %}
-          <a class="site-nav__account" href="{% url 'accounts:profile' %}"{% if request.resolver_match.view_name == "accounts:profile" %} aria-current="page"{% endif %}>Mon espace</a>
-          <form method="post" action="{% url 'accounts:logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="site-nav__logout">Se déconnecter</button>
-          </form>
-        {% else %}
-          <a class="site-nav__account" href="{% url 'accounts:login' %}"{% if request.resolver_match.view_name == "accounts:login" %} aria-current="page"{% endif %}>Connexion</a>
-          <a class="button button--primary site-nav__signup" href="{% url 'accounts:signup' %}"{% if request.resolver_match.view_name == "accounts:signup" %} aria-current="page"{% endif %}>Créer un compte</a>
-        {% endif %}
-      </nav>
+      {% include "accounts/includes/navigation.html" with nav_variant="desktop" %}
+      <details class="site-menu">
+        <summary class="button secondary site-menu__toggle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span class="sr-only">Menu de navigation</span>
+        </summary>
+        {% include "accounts/includes/navigation.html" with nav_variant="mobile" %}
+      </details>
     </div>
   </header>
   <main class="container" id="contenu" tabindex="-1">
@@ -41,5 +43,11 @@
     {% endif %}
     {% block content %}{% endblock %}
   </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Guide pédagogique UTBM</span>
+      <span>Projet tutoré de l’UTBM</span>
+    </div>
+  </footer>
 </body>
 </html>

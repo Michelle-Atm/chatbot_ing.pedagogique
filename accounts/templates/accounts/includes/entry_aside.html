@@ -1,10 +1,11 @@
-<aside class="account-aside" aria-label="Conseiller UE">
+{% load static %}
+<aside class="account-aside" aria-label="Utbot, votre assistant pédagogique">
   <div class="account-aside__content">
+    <p class="account-aside__label">Utbot, votre assistant</p>
     <p class="account-aside__title">Préparez vos choix d’UE.</p>
-    <p>Votre espace étudiant pour renseigner votre parcours et préparer le prochain semestre.</p>
+    <p class="account-aside__description">Retrouvez votre profil pédagogique pour préparer votre prochain semestre.</p>
   </div>
-  <div class="account-aside__art" aria-hidden="true">
-    <span></span><span></span><span></span>
+  <div class="account-aside__visual" aria-hidden="true">
+    <img src="{% static 'accounts/utbot.webp' %}" alt="" width="740" height="740">
   </div>
-  <p class="account-aside__caption">Projet tutoré de l’UTBM</p>
 </aside>

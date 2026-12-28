@@ -5,42 +5,65 @@
 {% block body_class %}account-page{% endblock %}
 
 {% block content %}
-  <section class="profile-page" aria-labelledby="account-heading">
-    <header class="profile-page__header">
-      <div>
-        <h1 id="account-heading">Mon espace</h1>
-        <p>Consultez vos informations et gérez votre compte.</p>
+  <div class="student-space">
+    <section class="student-hero" aria-labelledby="student-space-title">
+      <div class="student-hero__intro">
+        {% if user.first_name %}
+          <p class="eyebrow">Mon espace</p>
+          <h1 id="student-space-title">Bonjour {{ user.first_name }}</h1>
+        {% else %}
+          <h1 id="student-space-title">Mon espace</h1>
+        {% endif %}
+        <p>Consultez votre parcours et gérez les informations de votre compte.</p>
+        <div class="student-actions">
+          <a class="button primary" href="{% url 'accounts:profile_edit' %}">Modifier mon profil</a>
+          <a class="button secondary" href="{% url 'accounts:password_change' %}">Modifier mon mot de passe</a>
+        </div>
       </div>
-      <a class="button button--primary" href="{% url 'accounts:profile_edit' %}">Modifier mon profil</a>
-    </header>
 
-    <div class="profile-grid">
-      <section class="profile-card" aria-labelledby="identity-heading">
-        <h2 id="identity-heading">Compte</h2>
-        <dl class="profile-details">
-          <div><dt>Adresse e-mail</dt><dd>{{ user.email|default:"Non renseignée" }}</dd></div>
+      <section class="student-summary" aria-labelledby="student-summary-title">
+        <span class="student-symbol" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>
+        </span>
+        <h2 id="student-summary-title">Mon parcours</h2>
+        <dl class="student-summary__details">
+          <div><dt>Filière</dt><dd>{{ student_profile.filiere|default:"Non renseignée" }}</dd></div>
+          <div><dt>Semestre</dt><dd>{{ student_profile.semestre|default:"Non renseigné" }}</dd></div>
+        </dl>
+      </section>
+    </section>
+
+    <div class="student-grid">
+      <section class="student-card" aria-labelledby="student-account-title">
+        <h2 id="student-account-title">Mon compte</h2>
+        <dl class="student-details">
           <div><dt>Prénom</dt><dd>{{ user.first_name|default:"Non renseigné" }}</dd></div>
           <div><dt>Nom</dt><dd>{{ user.last_name|default:"Non renseigné" }}</dd></div>
+          <div><dt>Adresse e-mail</dt><dd>{{ user.email|default:"Non renseignée" }}</dd></div>
         </dl>
-        <div class="profile-card__actions">
-          <a href="{% url 'accounts:password_change' %}">Modifier mon mot de passe</a>
-          {% if user.is_staff %}<a href="{% url 'admin:index' %}">Ouvrir l’administration</a>{% endif %}
-        </div>
+        {% if user.email_verified_at %}
+          <span class="student-status">Adresse vérifiée</span>
+        {% endif %}
+        {% if user.is_staff %}
+          <a class="student-card__link" href="{% url 'admin:index' %}">Ouvrir l’administration</a>
+        {% endif %}
       </section>
 
-      <section class="profile-card" aria-labelledby="academic-heading">
-        <h2 id="academic-heading">Parcours étudiant</h2>
-        <dl class="profile-details profile-details--academic">
-          <div><dt>Filière</dt><dd>{{ student_profile.filiere|default:"Non renseignée" }}</dd></div>
-          <div><dt>Diplôme d’origine</dt><dd>{{ student_profile.diplome_origine|default:"Non renseigné" }}</dd></div>
-          <div><dt>Semestre</dt><dd>{{ student_profile.semestre|default:"Non renseigné" }}</dd></div>
-          <div><dt>Acquis</dt><dd>{{ student_profile.acquis|default:"Non renseignés"|linebreaksbr }}</dd></div>
-          <div><dt>Compétences</dt><dd>{{ student_profile.competences|default:"Non renseignées"|linebreaksbr }}</dd></div>
-          <div><dt>Centres d’intérêt</dt><dd>{{ student_profile.interets|default:"Non renseignés"|linebreaksbr }}</dd></div>
-          <div><dt>Projet métier</dt><dd>{{ student_profile.projet_metier|default:"Non renseigné"|linebreaksbr }}</dd></div>
-          <div><dt>Préférences</dt><dd>{{ student_profile.preferences|default:"Non renseignées"|linebreaksbr }}</dd></div>
-        </dl>
+      <section class="student-card" aria-labelledby="student-academic-title">
+        <h2 id="student-academic-title">Parcours étudiant</h2>
+        {% if student_profile %}
+          <dl class="student-details student-details--academic">
+            <div><dt>Diplôme d’origine</dt><dd>{{ student_profile.diplome_origine|default:"Non renseigné" }}</dd></div>
+            <div><dt>Acquis</dt><dd>{{ student_profile.acquis|default:"Non renseignés"|linebreaksbr }}</dd></div>
+            <div><dt>Compétences</dt><dd>{{ student_profile.competences|default:"Non renseignées"|linebreaksbr }}</dd></div>
+            <div><dt>Centres d’intérêt</dt><dd>{{ student_profile.interets|default:"Non renseignés"|linebreaksbr }}</dd></div>
+            <div><dt>Projet métier</dt><dd>{{ student_profile.projet_metier|default:"Non renseigné"|linebreaksbr }}</dd></div>
+            <div><dt>Préférences</dt><dd>{{ student_profile.preferences|default:"Non renseignées"|linebreaksbr }}</dd></div>
+          </dl>
+        {% else %}
+          <p class="muted">Votre parcours n’est pas encore renseigné. Ajoutez votre formation et vos centres d’intérêt depuis « Modifier mon profil ».</p>
+        {% endif %}
       </section>
     </div>
-  </section>
+  </div>
 {% endblock %}

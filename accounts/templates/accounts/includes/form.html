@@ -2,5 +2,7 @@
   {% csrf_token %}
   {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
   {% include "accounts/includes/fields.html" %}
-  <button class="button button--primary account-submit" type="submit">{{ button_label }}</button>
+  <button class="button button--primary account-submit" type="submit">
+    {{ button_label }} <span aria-hidden="true">→</span>
+  </button>
 </form>

@@ -1,28 +1,50 @@
-{% extends "accounts/panel.html" %}
+{% extends "base.html" %}
 
 {% block title %}Modifier mon profil | Conseiller UE UTBM{% endblock %}
-{% block shell_variant %}account-shell--wide{% endblock %}
-{% block heading %}Modifier mon profil{% endblock %}
-{% block lead %}<p>Renseignez les informations de parcours que vous souhaitez utiliser pour préparer vos choix d’UE.</p>{% endblock %}
 
-{% block panel_content %}
-  <form class="account-form profile-form" method="post">
-    {% csrf_token %}
-    <fieldset>
-      <legend>Identité</legend>
-      <div class="profile-form__fields">
-        {% include "accounts/includes/fields.html" with form=identity_form %}
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Parcours étudiant</legend>
-      <div class="profile-form__fields">
-        {% include "accounts/includes/fields.html" %}
-      </div>
-    </fieldset>
-    <div class="account-actions">
-      <button class="button button--primary" type="submit">Enregistrer mon profil</button>
-      <a class="button button--secondary" href="{% url 'accounts:profile' %}">Annuler</a>
-    </div>
-  </form>
+{% block body_class %}account-page{% endblock %}
+
+{% block content %}
+  <div class="student-space student-space--editor">
+    <header class="student-editor-header">
+      <a class="student-back" href="{% url 'accounts:profile' %}">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+        Retour à mon espace
+      </a>
+      <h1>Modifier mon profil</h1>
+      <p class="muted">Renseignez les informations de parcours utiles à vos choix d’UE.</p>
+    </header>
+
+    <form class="account-form student-editor" method="post">
+      {% csrf_token %}
+      {% if identity_form.errors or form.errors %}
+        <p class="notice notice--error student-editor__feedback" role="alert">Vérifiez les champs signalés avant d’enregistrer votre profil.</p>
+      {% endif %}
+      <section class="student-card student-editor__identity" aria-labelledby="identity-heading">
+        <div class="student-card__heading">
+          <span class="student-symbol" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>
+          </span>
+          <h2 id="identity-heading">Mon compte</h2>
+        </div>
+        <dl class="student-details student-editor__email">
+          <div><dt>Adresse e-mail</dt><dd>{{ user.email|default:"Non renseignée" }}</dd></div>
+        </dl>
+        <div class="student-editor__fields student-editor__fields--identity">
+          {% include "accounts/includes/fields.html" with form=identity_form %}
+        </div>
+      </section>
+
+      <section class="student-card" aria-labelledby="academic-heading">
+        <h2 id="academic-heading">Parcours étudiant</h2>
+        <div class="student-editor__fields">
+          {% include "accounts/includes/fields.html" with form=form %}
+        </div>
+        <div class="student-actions student-editor__actions">
+          <button class="button primary" type="submit">Enregistrer mon profil</button>
+          <a class="button secondary" href="{% url 'accounts:profile' %}">Annuler</a>
+        </div>
+      </section>
+    </form>
+  </div>
 {% endblock %}
