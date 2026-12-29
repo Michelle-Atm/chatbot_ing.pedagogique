@@ -91,3 +91,16 @@ Gardez les identifiants dans la configuration de l’environnement. En développ
 
 
 Sur GitHub, ouvrez une pull request avec `main` comme base et `feat/comptes` comme branche de comparaison. Indiquez les migrations à appliquer et les vérifications effectuées, puis demandez une relecture. [Procédure GitHub de création d’une pull request](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request)
+
+//////
+
+
+url de la page chat http://127.0.0.1:8000/chat/
+La page chat utilise le modèle Qwen3 4B en local via Ollama
+
+Installation (Ubuntu/macOS) :
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+ollama pull qwen3:4b
+```
+Sous Windows : installer Ollama depuis https://ollama.com/download, puis lancer `ollama pull qwen3:4b`. 

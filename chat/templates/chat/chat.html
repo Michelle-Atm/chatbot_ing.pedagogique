@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Utbot</h1>
+  {% if question %}<p><strong>Vous :</strong> {{ question }}</p>{% endif %}
+  {% if reponse %}<p><strong>Utbot :</strong> {{ reponse|linebreaksbr }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <textarea name="message" required></textarea>
+    <button type="submit" class="button button--primary">Envoyer</button>
+  </form>
+{% endblock %}
